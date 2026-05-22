@@ -1,0 +1,240 @@
+.analysis-metrics {
+  margin-bottom: 2rem;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.metric-item {
+  background: rgba(71, 85, 105, 0.85);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid rgba(71, 85, 105, 0.6);
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #f1f5f9;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.metric-value {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.alternative-matches {
+  margin-bottom: 2rem;
+}
+
+.alternative-matches h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alternative-matches h5::before {
+  content: "~";
+  color: #60a5fa;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.alternative-item {
+  padding: 1rem;
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 1;
+}
+
+.alternative-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.alternative-name {
+  font-style: italic;
+  color: #f1f5f9;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alternative-name::before {
+  content: "⚬";
+  color: #60a5fa;
+  font-size: 1.2rem;
+}
+
+.alternative-confidence {
+  font-weight: bold;
+  color: #34d399;
+  font-size: 1.1rem;
+}
+
+.confidence-bar-small {
+  height: 8px;
+  background: rgba(71, 85, 105, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.confidence-fill-small {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1e40af);
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.geographic-distribution {
+  margin-bottom: 2rem;
+}
+
+.geographic-distribution h5 {
+  margin-bottom: 1rem;
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.distribution-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.distribution-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem;
+  background: rgba(30, 41, 59, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.distribution-label {
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.distribution-value {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.quality-indicators h5 {
+  margin-bottom: 1rem;
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.quality-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quality-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(30, 41, 59, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.quality-item.warning {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.quality-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.quality-icon.temperature {
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.quality-icon.ecosystem {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.quality-icon.warning-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.quality-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.quality-title {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quality-desc {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.quality-badge.warning {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.quality-badge.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+@media (max-width: 768px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .alternative-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  
+  .quality-badges {
+    flex-direction: column;
+  }
+}

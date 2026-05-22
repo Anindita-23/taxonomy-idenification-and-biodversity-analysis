@@ -1,0 +1,149 @@
+.ecological-role {
+  margin-bottom: 2rem;
+}
+
+.ecological-role h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.role-description p {
+  margin: 0.5rem 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.associated-species {
+  margin-bottom: 2rem;
+}
+
+.associated-species h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.species-network {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.associated-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+}
+
+.species-name {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.relationship {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.environmental-indicators {
+  margin-bottom: 2rem;
+}
+
+.environmental-indicators h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.indicator-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.indicator-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 8px;
+}
+
+.indicator-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.indicator-text {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.research-significance {
+  margin-bottom: 2rem;
+}
+
+.research-significance h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.research-info p {
+  margin: 0.5rem 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.external-links h5 {
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.link-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.8rem;
+}
+
+.external-link {
+  padding: 0.8rem 1rem;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.external-link:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .associated-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  
+  .link-buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .indicator-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

@@ -1,0 +1,382 @@
+.phylogenetic-tree-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  color: #f8fafc;
+  padding: 2rem;
+  position: relative;
+  overflow-y: auto;
+}
+
+.tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-button {
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.back-button:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+.site-info {
+  text-align: center;
+  flex: 1;
+  min-width: 300px;
+}
+
+.site-info h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(135deg, #60a5fa, #34d399);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.site-info h2 {
+  font-size: 1.5rem;
+  color: #e2e8f0;
+  margin: 0 0 0.25rem 0;
+}
+
+.site-location {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.species-count {
+  color: #34d399;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: rgba(51, 65, 85, 0.4);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.found-species-example {
+  color: #34d399;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.not-found-species-example {
+  color: #64748b;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.tree-content {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(51, 65, 85, 0.4);
+  backdrop-filter: blur(10px);
+  margin-bottom: 2rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.tree-node {
+  margin: 0.25rem 0;
+}
+
+.node-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.node-label:hover {
+  background: rgba(51, 65, 85, 0.3);
+  border-color: rgba(71, 85, 105, 0.4);
+}
+
+.node-label.has-found-species {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.node-label.has-found-species:hover {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.toggle-icon {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  min-width: 12px;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(0deg);
+}
+
+.toggle-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.node-name {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.node-type {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.found-indicator {
+  color: #34d399;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-left: auto;
+}
+
+/* Taxonomic level styling */
+.node-label.root .node-name {
+  color: #fbbf24;
+  font-size: 1.2rem;
+}
+
+.node-label.domain .node-name {
+  color: #f87171;
+  font-size: 1.1rem;
+}
+
+.node-label.kingdom .node-name {
+  color: #a78bfa;
+  font-size: 1.05rem;
+}
+
+.node-label.phylum .node-name {
+  color: #60a5fa;
+}
+
+.node-label.class .node-name {
+  color: #34d399;
+}
+
+.node-label.order .node-name {
+  color: #fbbf24;
+}
+
+.node-label.suborder .node-name {
+  color: #fb923c;
+}
+
+.node-label.family .node-name {
+  color: #f472b6;
+}
+
+.node-label.genus .node-name {
+  color: #a855f7;
+}
+
+.children {
+  margin-top: 0.25rem;
+}
+
+.species-list {
+  margin-top: 0.5rem;
+}
+
+.species-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  margin: 0.2rem 0;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.species-item.found-species {
+  background: rgba(52, 211, 153, 0.15);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34d399;
+}
+
+.species-item.found-species:hover {
+  background: rgba(52, 211, 153, 0.25);
+  border-color: rgba(52, 211, 153, 0.6);
+}
+
+.species-item.not-found-species {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.2);
+  color: #64748b;
+}
+
+.species-item.not-found-species:hover {
+  background: rgba(100, 116, 139, 0.2);
+  border-color: rgba(100, 116, 139, 0.3);
+}
+
+.species-name {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.species-found-icon {
+  color: #34d399;
+  font-weight: bold;
+  margin-left: auto;
+}
+
+.tree-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(51, 65, 85, 0.4);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-item {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.stat-item strong {
+  color: #f1f5f9;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .tree-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .legend {
+    order: 3;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .site-info h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .phylogenetic-tree-container {
+    padding: 1rem;
+  }
+  
+  .tree-content {
+    padding: 1rem;
+    max-height: 60vh;
+  }
+  
+  .site-info h1 {
+    font-size: 1.75rem;
+  }
+  
+  .tree-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .node-label {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  .species-item {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tree-header {
+    gap: 0.75rem;
+  }
+  
+  .back-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  
+  .site-info h1 {
+    font-size: 1.5rem;
+  }
+  
+  .site-info h2 {
+    font-size: 1.25rem;
+  }
+  
+  .legend {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+/* Custom scrollbar for tree content */
+.tree-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tree-content::-webkit-scrollbar-track {
+  background: rgba(51, 65, 85, 0.3);
+  border-radius: 4px;
+}
+
+.tree-content::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 4px;
+}
+
+.tree-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
